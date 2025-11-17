@@ -1,0 +1,43 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f9fb;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3d59;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+figure {
+    width: 250px;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+figure:hover,
+figure.focused {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+img {
+    width: 100%;
+    border-radius: 6px;
+}
+
+figcaption {
+    text-align: center;
+    margin-top: 8px;
+    color: #555;
+}

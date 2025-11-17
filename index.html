@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Galerie de Vêtements Accessible</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Galerie Interactive de Vêtements</h1>
+
+<div class="gallery" id="gallery">
+    <figure>
+        <img src="https://www.bing.com/th/id/OIP.wwqoP2INluL3KquGIURTiAHaHa?w=196&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Veste en jean bleu pour femmes">
+        <figcaption>Veste en jean</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://www.bing.com/th/id/OIP.euULGfeVIM4zvKccyshtGAHaF7?w=258&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="T-shirt blanc simple et minimaliste">
+        <figcaption>T-shirt blanc</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://www.bing.com/th/id/OIP.CzBNStmjxAHiP6QogLGHRAHaLH?w=163&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Pantalon noir élégant et moderne">
+        <figcaption>Pantalon noir</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://www.bing.com/th/id/OIP.CNs3AXgrcLNwcwbKw8FAMAHaHa?w=233&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Robe fleurie rouge et blanche">
+        <figcaption>Robe fleurie</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://www.bing.com/th/id/OIP.rCpaH6GIqaQhJezT0T-hfAHaJi?w=156&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Pull chaud en laine beige">
+        <figcaption>Pull en laine</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://www.bing.com/th/id/OIP.9N26SPOZrR9nAzdE2nDesQHaIo?w=173&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Chaussures de sport noires">
+        <figcaption>Chaussures de sport</figcaption>
+    </figure>
+</div>
+
+<script>
+    // Fonction exécutée au chargement de la page
+    window.onload = function () {
+        console.log("Page chargée → Initialisation…");
+        addTabFocus();
+        activateEvents();
+    };
+
+    // Ajoute tabindex aux figures
+    function addTabFocus() {
+        const figures = document.querySelectorAll("figure");
+
+        for (let i = 0; i < figures.length; i++) {
+            figures[i].setAttribute("tabindex", "0");
+        }
+
+        console.log("Tabindex ajouté à toutes les figures.");
+    }
+
+    // Activation des événements
+    function activateEvents() {
+        const figures = document.querySelectorAll("figure");
+
+        figures.forEach(fig => {
+
+            // Souris
+            fig.onmouseover = () => fig.classList.add("focused");
+            fig.onmouseleave = () => fig.classList.remove("focused");
+
+            // Clavier
+            fig.onfocus = () => fig.classList.add("focused");
+            fig.onblur = () => fig.classList.remove("focused");
+
+            // Activation au clavier
+            fig.onkeydown = (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    console.log("Image activée :", fig.textContent);
+                }
+            };
+
+            // Clic souris
+            fig.onclick = () => {
+                console.log("Image cliquée :", fig.textContent);
+            };
+        });
+    }
+</script>
+
+</body>
+</html>
